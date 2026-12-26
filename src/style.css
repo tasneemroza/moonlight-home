@@ -20,3 +20,215 @@ canvas {
     display: block;
     image-rendering: pixelated;
 }
+
+/* Mobile game controls */
+
+#touch-controls {
+    display: none;
+}
+
+#touch-controls button {
+    background: #393c54;
+    border: 1px solid #77728f;
+    color: #eee0cf;
+    border-radius: 9px;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#touch-controls button.pressed {
+    background: #a89bc5;
+    color: #171b2b;
+}
+
+.touch-direction {
+    display: grid;
+    grid-template-columns: repeat(3, 38px);
+    grid-template-rows: repeat(3, 38px);
+    grid-template-areas:
+        ". up ."
+        "left . right"
+        ". down .";
+    gap: 4px;
+}
+
+.touch-direction button {
+    font-size: 20px !important;
+}
+
+.touch-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    flex: 1;
+}
+
+.touch-actions button {
+    min-height: 38px;
+    padding: 4px;
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        touch-action: none;
+    }
+
+    #game {
+        width: 100vw;
+        height: min(56.25vw, calc(100dvh - 160px));
+        flex-shrink: 0;
+    }
+
+    #touch-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px;
+        width: 100%;
+        max-width: 580px;
+    }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+
+    #game {
+        width: calc(100vw - 275px);
+        height: 100dvh;
+    }
+
+    #touch-controls {
+        position: fixed;
+        inset: 0;
+        max-width: none;
+        pointer-events: none;
+    }
+
+    .touch-direction,
+    .touch-actions {
+        pointer-events: auto;
+    }
+
+    .touch-actions {
+        flex: 0 0 124px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* Improved mobile canvas scaling */
+
+@media (pointer: coarse), (max-width: 760px) {
+
+    #game {
+        display: grid;
+        place-items: center;
+        width: 100vw;
+    }
+
+    #game canvas {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        image-rendering: pixelated;
+    }
+
+    #touch-controls {
+        padding: 18px 12px;
+    }
+
+    #touch-controls button {
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .touch-direction {
+        grid-template-columns: repeat(3, 42px);
+        grid-template-rows: repeat(3, 44px);
+    }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+
+    #game {
+        width: calc(100vw - 290px);
+    }
+
+    #game canvas {
+        max-width: 177.77dvh;
+    }
+}
+
+
+@media (max-width: 760px) and (orientation: portrait) {
+    body {
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 24px;
+        gap: 20px;
+    }
+
+    #game {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        flex-shrink: 0;
+    }
+
+    #game canvas {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    #touch-controls {
+        display: grid;
+        grid-template-columns: 140px minmax(0, 1fr);
+        width: 100%;
+        max-width: 520px;
+        gap: 12px;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .touch-direction {
+        display: grid;
+        grid-template-columns: repeat(3, 42px);
+        grid-template-rows: repeat(3, 44px);
+        justify-content: center;
+    }
+
+    .touch-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #touch-controls button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 4px;
+        font-size: 11px;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 350px) and (orientation: portrait) {
+    #touch-controls {
+        grid-template-columns: 1fr;
+    }
+}
+

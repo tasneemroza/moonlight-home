@@ -1,6 +1,7 @@
 ﻿import Phaser from 'phaser';
 import { ambience } from './game/systems/Ambience';
 import './style.css';
+import { installTouchControls } from './game/systems/TouchControls';
 import MoonScene from './game/scenes/MoonScene';
 import GroveScene from './game/scenes/GroveScene';
 import MenuScene from './game/scenes/MenuScene';
@@ -31,6 +32,8 @@ const config: Phaser.Types.Core.GameConfig = {
 
 new Phaser.Game(config);
 ambience.install();
+installTouchControls();
+
 
 
 
