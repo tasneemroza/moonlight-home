@@ -12,7 +12,7 @@ html, body {
 }
 
 #game {
-    width: 100vw;
+    width: 100%;
     height: 100dvh;
 }
 
@@ -20,8 +20,6 @@ canvas {
     display: block;
     image-rendering: pixelated;
 }
-
-/* Mobile game controls */
 
 #touch-controls {
     display: none;
@@ -33,7 +31,7 @@ canvas {
     color: #eee0cf;
     border-radius: 9px;
     font-family: Georgia, serif;
-    font-size: 11px;
+    font-size: 12px;
     cursor: pointer;
     touch-action: none;
     user-select: none;
@@ -48,134 +46,51 @@ canvas {
 
 .touch-direction {
     display: grid;
-    grid-template-columns: repeat(3, 38px);
-    grid-template-rows: repeat(3, 38px);
+    grid-template-columns: repeat(3, 44px);
+    grid-template-rows: repeat(3, 44px);
     grid-template-areas:
         ". up ."
         "left . right"
         ". down .";
-    gap: 4px;
+    gap: 5px;
 }
 
 .touch-direction button {
-    font-size: 20px !important;
+    font-size: 21px !important;
 }
 
 .touch-actions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-    flex: 1;
+    gap: 7px;
+    min-width: 0;
 }
 
 .touch-actions button {
-    min-height: 38px;
+    min-height: 46px;
+    min-width: 0;
     padding: 4px;
 }
 
-@media (pointer: coarse), (max-width: 760px) {
+/* Portrait mobile layout */
+
+@media (pointer: coarse) and (orientation: portrait),
+       (max-width: 760px) and (orientation: portrait) {
+
+    html {
+        overflow-y: auto;
+    }
 
     body {
         display: flex;
         flex-direction: column;
+        align-items: center;
         justify-content: center;
-        align-items: center;
-        touch-action: none;
-    }
-
-    #game {
-        width: 100vw;
-        height: min(56.25vw, calc(100dvh - 160px));
-        flex-shrink: 0;
-    }
-
-    #touch-controls {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 12px;
-        width: 100%;
-        max-width: 580px;
-    }
-}
-
-@media (pointer: coarse) and (orientation: landscape) {
-
-    #game {
-        width: calc(100vw - 275px);
-        height: 100dvh;
-    }
-
-    #touch-controls {
-        position: fixed;
-        inset: 0;
-        max-width: none;
-        pointer-events: none;
-    }
-
-    .touch-direction,
-    .touch-actions {
-        pointer-events: auto;
-    }
-
-    .touch-actions {
-        flex: 0 0 124px;
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-
-/* Improved mobile canvas scaling */
-
-@media (pointer: coarse), (max-width: 760px) {
-
-    #game {
-        display: grid;
-        place-items: center;
-        width: 100vw;
-    }
-
-    #game canvas {
-        width: 100% !important;
-        height: auto !important;
-        margin: 0 !important;
-        image-rendering: pixelated;
-    }
-
-    #touch-controls {
-        padding: 18px 12px;
-    }
-
-    #touch-controls button {
-        min-height: 44px;
-        font-size: 12px;
-    }
-
-    .touch-direction {
-        grid-template-columns: repeat(3, 42px);
-        grid-template-rows: repeat(3, 44px);
-    }
-}
-
-@media (pointer: coarse) and (orientation: landscape) {
-
-    #game {
-        width: calc(100vw - 290px);
-    }
-
-    #game canvas {
-        max-width: 177.77dvh;
-    }
-}
-
-
-@media (max-width: 760px) and (orientation: portrait) {
-    body {
-        justify-content: flex-start;
-        align-items: center;
-        padding-top: 24px;
-        gap: 20px;
+        min-height: 100dvh;
+        height: auto;
+        padding: 16px 0;
+        gap: 18px;
+        overflow: visible;
     }
 
     #game {
@@ -185,50 +100,87 @@ canvas {
         flex-shrink: 0;
     }
 
-    #game canvas {
-        width: 100% !important;
-        height: auto !important;
-        margin: 0 !important;
-    }
-
     #touch-controls {
         display: grid;
-        grid-template-columns: 140px minmax(0, 1fr);
+        grid-template-columns: 142px minmax(0, 1fr);
+        align-items: center;
         width: 100%;
-        max-width: 520px;
-        gap: 12px;
-        padding: 12px;
-        box-sizing: border-box;
+        max-width: 560px;
+        padding: 16px 12px;
+        gap: 10px;
     }
 
-    .touch-direction {
-        display: grid;
-        grid-template-columns: repeat(3, 42px);
-        grid-template-rows: repeat(3, 44px);
-        justify-content: center;
+    #touch-controls::after {
+        content: "Rotate your phone for a larger view";
+        grid-column: 1 / -1;
+        font: 12px Georgia, serif;
+        color: #a8a2ba;
+        text-align: center;
+        padding-top: 12px;
     }
 
     .touch-actions {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
         width: 100%;
-        min-width: 0;
-    }
-
-    #touch-controls button {
-        width: 100%;
-        min-width: 0;
-        min-height: 44px;
-        padding: 4px;
-        font-size: 11px;
-        white-space: normal;
     }
 }
 
 @media (max-width: 350px) and (orientation: portrait) {
+
     #touch-controls {
         grid-template-columns: 1fr;
     }
+
+    .touch-direction {
+        justify-content: center;
+    }
 }
 
+/* Landscape mobile layout */
+
+@media (pointer: coarse) and (orientation: landscape),
+       (max-width: 760px) and (orientation: landscape) {
+
+    body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #game {
+        width: calc(100vw - 264px);
+        height: 100dvh;
+        flex-shrink: 0;
+    }
+
+    #touch-controls {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px;
+        pointer-events: none;
+    }
+
+    .touch-direction,
+    .touch-actions {
+        pointer-events: auto;
+    }
+
+    .touch-direction {
+        grid-template-columns: repeat(3, 40px);
+        grid-template-rows: repeat(3, 40px);
+        gap: 3px;
+    }
+
+    .touch-actions {
+        width: 116px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .touch-actions button {
+        min-height: 42px;
+        font-size: 10px;
+    }
+}

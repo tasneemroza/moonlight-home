@@ -1,4 +1,5 @@
-﻿import Phaser from 'phaser';
+﻿import { showFeedback } from './Feedback';
+import Phaser from 'phaser';
 
 type Stage = 'empty' | 'seed' | 'growing' | 'bloom';
 
@@ -198,7 +199,15 @@ export default class GardenSystem {
 
     update(px: number, py: number, unlocked: boolean) {
 
-        if (!unlocked) return;
+        const pressed = Phaser.Input.Keyboard.JustDown(this.key);
+
+        if (!unlocked) {
+            if (pressed) {
+                showFeedback(this.scene,
+                    'Garden locked. Restore the cottage lantern first.');
+            }
+            return;
+        }
 
         if (!this.visible) {
             this.visible = true;
@@ -233,6 +242,11 @@ export default class GardenSystem {
         });
 
         if (nearby === -1) {
+
+            if (pressed) {
+                showFeedback(this.scene,
+                    'Walk closer to a garden bed.');
+            }
             this.label.setText(
                 'Moon garden | Flowers: ' + this.flowers
             );
@@ -253,7 +267,7 @@ export default class GardenSystem {
             ' | Flowers: ' + this.flowers
         );
 
-        if (!Phaser.Input.Keyboard.JustDown(this.key)) return;
+        if (!pressed) return;
 
         if (plot.stage === 'empty') {
             plot.stage = 'seed';
@@ -279,6 +293,7 @@ export default class GardenSystem {
         this.store();
     }
 }
+
 
 
 

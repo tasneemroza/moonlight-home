@@ -1,4 +1,5 @@
-﻿import Phaser from 'phaser';
+﻿import { REQUIRED_STARS } from '../systems/StarQuest';
+import Phaser from 'phaser';
 import { bindJournal } from './JournalScene';
 import { ambience } from '../systems/Ambience';
 import Player from '../entities/Player';
@@ -524,7 +525,7 @@ export default class CottageScene extends Phaser.Scene {
         if (action === 'Read journal') {
             this.actions.read(x,y,true);
             this.dialogue.setText(
-                'Day One: I found five fallen stars. The moon feels a little less lonely.'
+                'Day One: I found ' + REQUIRED_STARS + ' fallen stars. The moon feels a little less lonely.'
             );
         }
 
@@ -552,6 +553,7 @@ export default class CottageScene extends Phaser.Scene {
         }
     }
 }
+
 
 
 

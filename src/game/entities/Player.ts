@@ -13,7 +13,15 @@ export default class Player {
     private bounds = { minX: 14, maxX: 466, minY: 178, maxY: 257 };
 
     constructor(scene: Phaser.Scene, x: number, y: number, bounds = { minX: 14, maxX: 466, minY: 178, maxY: 257 }) {
-        this.bounds = bounds;
+        this.bounds = {
+            minX: Math.max(bounds.minX, 18),
+            maxX: Math.min(bounds.maxX, scene.scale.gameSize.width - 18),
+            minY: Math.max(bounds.minY, 24),
+            maxY: Math.min(bounds.maxY, scene.scale.gameSize.height - 14)
+        };
+
+        x = Phaser.Math.Clamp(x, this.bounds.minX, this.bounds.maxX);
+        y = Phaser.Math.Clamp(y, this.bounds.minY, this.bounds.maxY);
 
         const pixels = [
             '......oooo......',
@@ -286,5 +294,6 @@ export default class Player {
         this.shadow.setPosition(this.sprite.x, this.sprite.y);
     }
 }
+
 
 

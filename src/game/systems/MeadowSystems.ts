@@ -1,4 +1,6 @@
-﻿import Phaser from 'phaser';
+﻿import { showFeedback } from './Feedback';
+import { FALLEN_STAR_POSITIONS, REQUIRED_STARS } from './StarQuest';
+import Phaser from 'phaser';
 import Companion from '../entities/Companion';
 
 type SaveData = {
@@ -41,11 +43,11 @@ export default class MeadowSystems {
 
                 if (Array.isArray(data.collected)) {
                     this.save.collected = data.collected.filter(
-                        (id: number) => Number.isInteger(id) && id >= 0 && id < 5
+                        (id: number) => Number.isInteger(id) && id >= 0 && id < REQUIRED_STARS
                     );
 
                     this.save.restored =
-                        data.restored === true && this.save.collected.length === 5;
+                        data.restored === true && this.save.collected.length === REQUIRED_STARS;
                 }
             }
         } catch {
@@ -55,13 +57,7 @@ export default class MeadowSystems {
         this.companion = new Companion(scene,x,y);
 
         // Fallen stars
-        const positions = [
-            [175, 187],
-            [248, 194],
-            [144, 245],
-            [420, 190],
-            [430, 242]
-        ];
+        const positions = FALLEN_STAR_POSITIONS;
 
         positions.forEach(([sx, sy], id) => {
 
@@ -142,7 +138,7 @@ export default class MeadowSystems {
         this.objective.setText(
             this.save.restored
                 ? 'The first light has returned.'
-                : 'Fallen stars: ' + this.save.collected.length + ' / 5'
+                : 'Fallen stars: ' + this.save.collected.length + ' / ' + REQUIRED_STARS
         );
     }
 
@@ -200,7 +196,7 @@ export default class MeadowSystems {
 
         if (nearCottage && !this.save.restored) {
 
-            if (this.save.collected.length === 5) {
+            if (this.save.collected.length === REQUIRED_STARS) {
                 this.message.setText('Press E to restore the lantern.');
 
                 if (Phaser.Input.Keyboard.JustDown(this.interact)) {
@@ -211,7 +207,12 @@ export default class MeadowSystems {
                     this.updateObjective();
                 }
             } else {
-                this.message.setText('The lantern needs five fallen stars.');
+                this.message.setText('Lantern locked: Collect all ' + REQUIRED_STARS + ' fallen stars.');
+
+                if (Phaser.Input.Keyboard.JustDown(this.interact)) {
+                    showFeedback(this.scene,
+                        'Cottage locked. Collect all ' + REQUIRED_STARS + ' stars first.');
+                }
             }
 
         } else if (this.save.restored && nearCottage) {
@@ -227,6 +228,8 @@ export default class MeadowSystems {
         }
     }
 }
+
+
 
 
 

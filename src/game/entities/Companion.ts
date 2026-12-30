@@ -211,7 +211,17 @@ export default class Companion {
             }
         }
 
-        let targetX = px-16;
+        const distanceToPlayer = Phaser.Math.Distance.Between(
+            px, py, this.x, this.y
+        );
+
+        if (!this.indoors && movement > 0.15 && distanceToPlayer > 40) {
+            this.state = 'following';
+            this.specialUntil = 0;
+            this.idle = 0;
+        }
+
+        let targetX = px < 40 ? px+16 : px-16;
         let targetY = py-12;
         let bounce = Math.sin(this.elapsed/450)*2;
 
@@ -258,7 +268,28 @@ export default class Companion {
             targetY = Phaser.Math.Clamp(targetY,110,244);
         }
 
-        const smooth = Math.min(delta/220,1);
+        if (!this.indoors) {
+            const distance = Math.hypot(targetX-px, targetY-py);
+
+            if (distance > 34) {
+                targetX = px + (targetX-px) * 34 / distance;
+                targetY = py + (targetY-py) * 34 / distance;
+            }
+
+            targetX = Phaser.Math.Clamp(
+                targetX, 12, this.scene.scale.gameSize.width-12
+            );
+
+            targetY = Phaser.Math.Clamp(
+                targetY, 20, this.scene.scale.gameSize.height-12
+            );
+        }
+
+        const followTime = distanceToPlayer > 40 ? 85 : 180;
+
+        const smooth = 1 - Math.exp(
+            -Math.min(delta,50)/followTime
+        );
 
         this.x += (targetX-this.x)*smooth;
         this.y += (targetY-this.y)*smooth;
@@ -286,5 +317,6 @@ export default class Companion {
         );
     }
 }
+
 
 

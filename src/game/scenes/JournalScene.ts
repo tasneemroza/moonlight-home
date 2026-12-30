@@ -1,4 +1,5 @@
-﻿import Phaser from 'phaser';
+﻿import { REQUIRED_STARS } from '../systems/StarQuest';
+import Phaser from 'phaser';
 
 type Tab = 'inventory' | 'journal';
 
@@ -281,7 +282,7 @@ export default class JournalScene extends Phaser.Scene {
 
             this.write(
                 260,98,
-                'Fallen stars discovered: '+progress.collected+' / 5'
+                'Fallen stars discovered: '+progress.collected+' / '+REQUIRED_STARS
             );
 
             this.write(
@@ -308,8 +309,8 @@ export default class JournalScene extends Phaser.Scene {
             this.write(
                 55,148,
                 progress.restored
-                    ? 'Five fallen stars brought light back to our little cottage.'
-                    : 'I need to find five fallen stars to restore the old lantern.'
+                    ? REQUIRED_STARS + ' fallen stars brought light back to our cottage.'
+                    : 'I need to find ' + REQUIRED_STARS + ' fallen stars to restore the old lantern.'
             );
 
             this.write(55,200,'Mochi, my little companion.',10,true);
@@ -373,5 +374,6 @@ export default class JournalScene extends Phaser.Scene {
         }
     }
 }
+
 
 

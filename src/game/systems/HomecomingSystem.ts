@@ -1,4 +1,5 @@
-﻿import Phaser from 'phaser';
+﻿import { showFeedback } from './Feedback';
+import Phaser from 'phaser';
 
 export default class HomecomingSystem {
 
@@ -111,7 +112,15 @@ export default class HomecomingSystem {
 
     update(px:number,py:number,flowers:number) {
 
-        if(!this.hasCharm) return;
+        const pressed = Phaser.Input.Keyboard.JustDown(this.key);
+
+        if(!this.hasCharm) {
+            if(pressed) {
+                showFeedback(this.scene,
+                    'Charm locked. Restore the lantern and explore the grove.');
+            }
+            return;
+        }
 
         if(this.complete) {
 
@@ -134,11 +143,19 @@ export default class HomecomingSystem {
         ) < 58;
 
         if(!nearby) {
+            if(pressed) {
+                showFeedback(this.scene,
+                    'Walk closer to the moon pond.');
+            }
             this.prompt.setText('');
             return;
         }
 
         if(flowers<1) {
+            if(pressed) {
+                showFeedback(this.scene,
+                    'Harvest one moonflower before awakening the sanctuary.');
+            }
             this.prompt.setText(
                 'Grow one moonflower first.'
             );
@@ -148,7 +165,7 @@ export default class HomecomingSystem {
 
         this.prompt.setText('F - Awaken the sanctuary');
 
-        if(!Phaser.Input.Keyboard.JustDown(this.key)) return;
+        if(!pressed) return;
 
         this.complete = true;
 
@@ -207,3 +224,4 @@ export default class HomecomingSystem {
         });
     }
 }
+

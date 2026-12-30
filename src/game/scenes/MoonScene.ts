@@ -1,4 +1,5 @@
-﻿import Phaser from 'phaser';
+﻿import { showFeedback } from '../systems/Feedback';
+import Phaser from 'phaser';
 import { bindJournal } from './JournalScene';
 import { ambience } from '../systems/Ambience';
 import { drawMeadow } from './MeadowArt';
@@ -11,6 +12,7 @@ import HomecomingSystem from '../systems/HomecomingSystem';
 export default class MoonScene extends Phaser.Scene {
 
     private player!: Player;
+    private useKey!: Phaser.Input.Keyboard.Key;
     private meadow!: MeadowSystems;
     private garden!: GardenSystem;
     private groveGate!: GroveGate;
@@ -107,6 +109,7 @@ export default class MoonScene extends Phaser.Scene {
         this.garden = new GardenSystem(this,()=>this.player.playPose('watering',1400));
 
         this.groveGate = new GroveGate(this);
+        this.useKey = this.input.keyboard!.addKey('E');
         this.homecoming = new HomecomingSystem(this,()=>this.meadow.celebrateCompanion());
 
         // Minimal game interface
@@ -146,8 +149,14 @@ export default class MoonScene extends Phaser.Scene {
         this.garden?.update(this.player.sprite.x, this.player.sprite.y, this.meadow.isRestored);
         this.groveGate?.update(this.player.sprite.x,this.player.sprite.y,this.meadow.isRestored);
         this.homecoming?.update(this.player.sprite.x,this.player.sprite.y,this.garden.flowerCount);
+
+        if (Phaser.Input.Keyboard.JustDown(this.useKey)) {
+            showFeedback(this,
+                'Move closer to the cottage door or grove entrance.');
+        }
     }
 }
+
 
 
 

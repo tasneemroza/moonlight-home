@@ -1,4 +1,5 @@
-﻿import Phaser from 'phaser';
+﻿import { showFeedback } from './Feedback';
+import Phaser from 'phaser';
 
 export default class GroveGate {
 
@@ -48,6 +49,13 @@ export default class GroveGate {
 
         this.light.setAlpha(unlocked ? 0.9 : 0.2);
 
+        if (nearby && !unlocked &&
+            Phaser.Input.Keyboard.JustDown(this.key)) {
+
+            showFeedback(this.scene,
+                'Grove locked. Restore the cottage lantern first.');
+        }
+
         this.prompt.setText(
             nearby
                 ? unlocked
@@ -65,3 +73,4 @@ export default class GroveGate {
         }
     }
 }
+
